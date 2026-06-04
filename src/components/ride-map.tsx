@@ -21,7 +21,7 @@ const TILE_LAYERS = {
 
 type LayerName = keyof typeof TILE_LAYERS;
 
-function speedToColor(speed: number): string {
+export function speedToColor(speed: number): string {
   // 0-10 km/h = green, 10-20 = yellow, 20-30+ = red
   const t = Math.min(speed / 30, 1);
   if (t < 0.5) {

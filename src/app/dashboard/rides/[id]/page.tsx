@@ -13,6 +13,7 @@ import {
 import { RideMap } from "@/components/ride-map";
 import { ElevationProfile } from "@/components/elevation-profile";
 import { GpxExportButton } from "@/components/export-buttons";
+import { ShareRideButton } from "@/components/share-ride-card";
 
 export default async function RideDetailPage({
   params,
@@ -78,7 +79,10 @@ export default async function RideDetailPage({
             {endDate.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
           </p>
         </div>
-        <GpxExportButton activity={activity} details={details} />
+        <div className="flex items-center gap-2">
+          <ShareRideButton activity={activity} details={details} />
+          <GpxExportButton activity={activity} details={details} />
+        </div>
       </div>
 
       {/* Map */}
