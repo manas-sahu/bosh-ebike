@@ -62,19 +62,17 @@ export function ShaderBackground({ children }: ShaderBackgroundProps) {
       </svg>
 
       {/* Background Shaders */}
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <MeshGradient
         className="absolute inset-0 w-full h-full"
         colors={["#000000", "#064e3b", "#0f172a", "#022c22", "#134e4a"]}
         speed={0.3}
-        {...({ backgroundColor: "#000000" } as any)}
+        {...({ backgroundColor: "#000000" })}
       />
-      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <MeshGradient
         className="absolute inset-0 w-full h-full opacity-60"
         colors={["#000000", "#22c55e", "#064e3b", "#000000"]}
         speed={0.2}
-        {...({ wireframe: "true", backgroundColor: "transparent" } as any)}
+        {...({ wireframe: "true", backgroundColor: "transparent" })}
       />
 
       {children}
@@ -87,7 +85,6 @@ export function PulsingCircle() {
     <div className="absolute bottom-8 right-8 z-30">
       <div className="relative w-20 h-20 flex items-center justify-center">
         {/* Pulsing Border Circle */}
-        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
         <PulsingBorder
           colors={["#BEECFF", "#E77EDC", "#FF4C3E", "#00FF88", "#FFD700", "#FF6B35", "#8A2BE2"]}
           colorBack="#00000000"
@@ -98,7 +95,7 @@ export function PulsingCircle() {
           intensity={5}
           scale={0.65}
           rotation={0}
-          {...({ spotsPerColor: 5, spotSize: 0.1, pulse: 0.1, smoke: 0.5, smokeSize: 4, frame: 9161408.251009725 } as any)}
+          {...({ spotsPerColor: 5, spotSize: 0.1, pulse: 0.1, smoke: 0.5, smokeSize: 4, frame: 9161408.251009725 })}
           style={{
             width: "60px",
             height: "60px",
