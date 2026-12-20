@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getBikes, getRecentActivities, getActivityDetails } from "@/lib/bosch-api";
 import { formatDate, formatDuration, formatSpeed } from "@/lib/utils";
-import { estimateRideConsumption, getBatteryCapacity } from "@/lib/battery";
+import { estimateRideConsumption } from "@/lib/battery";
 import {
   Card,
   CardContent,

@@ -5,14 +5,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { formatDuration, formatRelativeTime } from "@/lib/utils";
+import { formatDuration } from "@/lib/utils";
 import type { BoschActivitySummary } from "@/types/bosch";
 
 interface RideSummaryCardProps {
   activities: BoschActivitySummary[];
+  fetchedAt: number;
 }
 
-export function RideSummaryCard({ activities }: RideSummaryCardProps) {
+export function RideSummaryCard({ activities, fetchedAt }: RideSummaryCardProps) {
   if (activities.length === 0) return null;
 
   const totalDistance = activities.reduce((sum, a) => sum + a.distance, 0) / 1000;
@@ -23,11 +24,10 @@ export function RideSummaryCard({ activities }: RideSummaryCardProps) {
   const avgPower = activities.reduce((sum, a) => sum + a.riderPower.average, 0) / activities.length;
   const avgCadence = activities.reduce((sum, a) => sum + a.cadence.average, 0) / activities.length;
   const maxSpeed = Math.max(...activities.map((a) => a.speed.maximum));
-  const maxPower = Math.max(...activities.map((a) => a.riderPower.maximum));
 
   // Days since last ride
   const lastRideTime = new Date(activities[0].startTime).getTime();
-  const daysSinceLast = Math.floor((Date.now() - lastRideTime) / 86_400_000);
+  const daysSinceLast = Math.floor((fetchedAt - lastRideTime) / 86_400_000);
 
   // Average difficulty (m/km)
   const avgDifficulty = activities.reduce((sum, a) => {

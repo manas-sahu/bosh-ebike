@@ -5,8 +5,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { formatDate, formatDuration } from "@/lib/utils";
 import { RideCardWithMap } from "@/components/ride-card-with-map";
 import type { BoschActivitySummary, BoschActivityDetail, BoschBike } from "@/types/bosch";
 

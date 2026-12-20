@@ -19,13 +19,18 @@ export default function DashboardPage() {
   );
 }
 
+async function fetchRideSummary(token: string) {
+  const activities = await getRecentActivities(token, 50);
+  return { activities, fetchedAt: Date.now() };
+}
+
 async function DashboardContent() {
   const accessToken = await getAccessToken();
   if (!accessToken) redirect("/login");
 
-  const [bikes, activities] = await Promise.all([
+  const [bikes, { activities, fetchedAt }] = await Promise.all([
     getBikes(accessToken),
-    getRecentActivities(accessToken, 50),
+    fetchRideSummary(accessToken),
   ]);
 
   const bike = bikes[0];
@@ -65,7 +70,7 @@ async function DashboardContent() {
         <AssistModesCard driveUnit={bike.driveUnit} />
       </div>
       <div className="mb-6">
-        <RideSummaryCard activities={activities} />
+        <RideSummaryCard activities={activities} fetchedAt={fetchedAt} />
       </div>
       <RecentRides activities={activities} detailsMap={detailsMap} bike={bike} />
     </>

@@ -14,7 +14,7 @@ export async function getAccessToken(): Promise<string | null> {
   // Access the raw JWT token which contains accessToken
   // The session callback strips it, but the JWT callback stores it
   // We need to access it via the token directly
-  const { encode, decode } = await import("@auth/core/jwt");
+  const { decode } = await import("@auth/core/jwt");
   const { cookies } = await import("next/headers");
 
   const cookieStore = await cookies();

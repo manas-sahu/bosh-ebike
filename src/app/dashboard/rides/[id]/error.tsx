@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ErrorCard } from "@/components/error-card";
 
 export default function RideDetailError({
-  error,
   unstable_retry,
 }: {
   error: Error & { digest?: string };

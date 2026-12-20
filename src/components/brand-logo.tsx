@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 interface BrandLogoProps {
   /** "icon" = square icon, "logo" = wide logo with text */
@@ -13,9 +13,7 @@ interface BrandLogoProps {
 
 export function BrandLogo({ variant = "icon", size = 32, className }: BrandLogoProps) {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useHydrated();
 
   const isDark = mounted && resolvedTheme === "dark";
 
