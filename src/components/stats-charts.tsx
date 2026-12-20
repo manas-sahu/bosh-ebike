@@ -3,7 +3,6 @@
 import {
   BarChart, Bar, LineChart, Line, AreaChart, Area,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
-  PieChart, Pie, Cell,
 } from "recharts";
 import type { DailyPoint, FitnessTrendPoint, EfficiencyEntry } from "@/lib/stats";
 
@@ -23,7 +22,7 @@ interface ChartProps {
 
 export function DistanceChart({ data }: ChartProps) {
   return (
-    <ChartWrapper title="Distance per Day" unit="km">
+    <ChartWrapper title="Distance per Day">
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -39,7 +38,7 @@ export function DistanceChart({ data }: ChartProps) {
 
 export function SpeedPowerChart({ data }: ChartProps) {
   return (
-    <ChartWrapper title="Avg Speed & Power" unit="">
+    <ChartWrapper title="Avg Speed & Power">
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -58,7 +57,7 @@ export function SpeedPowerChart({ data }: ChartProps) {
 
 export function CaloriesChart({ data }: ChartProps) {
   return (
-    <ChartWrapper title="Calories Burned" unit="kcal">
+    <ChartWrapper title="Calories Burned">
       <ResponsiveContainer width="100%" height={220}>
         <AreaChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -80,7 +79,7 @@ export function CaloriesChart({ data }: ChartProps) {
 
 export function ElevationChart({ data }: ChartProps) {
   return (
-    <ChartWrapper title="Elevation Gain" unit="m">
+    <ChartWrapper title="Elevation Gain">
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -96,7 +95,7 @@ export function ElevationChart({ data }: ChartProps) {
 
 export function BatteryConsumptionChart({ data }: ChartProps) {
   return (
-    <ChartWrapper title="Est. Battery Consumption" unit="Wh">
+    <ChartWrapper title="Est. Battery Consumption">
       <ResponsiveContainer width="100%" height={220}>
         <AreaChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -118,7 +117,7 @@ export function BatteryConsumptionChart({ data }: ChartProps) {
 
 export function DurationChart({ data }: ChartProps) {
   return (
-    <ChartWrapper title="Ride Duration" unit="min">
+    <ChartWrapper title="Ride Duration">
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -136,7 +135,7 @@ export function DurationChart({ data }: ChartProps) {
 
 export function FitnessTrendChart({ data }: { data: FitnessTrendPoint[] }) {
   return (
-    <ChartWrapper title="Fitness Trend — Avg Power per Ride" unit="">
+    <ChartWrapper title="Fitness Trend — Avg Power per Ride">
       <ResponsiveContainer width="100%" height={220}>
         <LineChart data={data} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -176,7 +175,7 @@ export function EfficiencyChart({ data }: { data: EfficiencyEntry[] }) {
   }));
 
   return (
-    <ChartWrapper title="Most Efficient Rides — Wh/km" unit="">
+    <ChartWrapper title="Most Efficient Rides — Wh/km">
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={top} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
@@ -204,7 +203,7 @@ function EfficiencyTooltip({ active, payload }: { active?: boolean; payload?: Ar
 
 // --- Helpers ---
 
-function ChartWrapper({ title, unit, children }: { title: string; unit: string; children: React.ReactNode }) {
+function ChartWrapper({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-border bg-card p-4">
       <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">{title}</h3>

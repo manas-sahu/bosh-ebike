@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import type { BoschActivityDetail } from "@/types/bosch";
 
@@ -37,22 +37,23 @@ interface RideMapProps {
   className?: string;
 }
 
+function useRidePoints(details: BoschActivityDetail[]) {
+  return useMemo(
+    () => details
+      .filter((d) => d.latitude && d.longitude)
+      .map((d) => ({ lat: d.latitude, lng: d.longitude, speed: d.speed ?? 0 })),
+    [details],
+  );
+}
+
 export function RideMap({ details, className }: RideMapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const fullMapRef = useRef<HTMLDivElement>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const mapInstanceRef = useRef<any>(null);
+  const mapInstanceRef = useRef<import("leaflet").Map | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [activeLayer, setActiveLayer] = useState<LayerName>("Street");
 
-  const points = details
-    .filter((d) => d.latitude && d.longitude)
-    .map((d) => ({
-      lat: d.latitude,
-      lng: d.longitude,
-      speed: d.speed ?? 0,
-      altitude: d.altitude ?? 0,
-    }));
+  const points = useRidePoints(details);
 
   useEffect(() => {
     const container = isFullscreen ? fullMapRef.current : mapRef.current;
@@ -122,7 +123,7 @@ export function RideMap({ details, className }: RideMapProps) {
         mapInstanceRef.current = null;
       }
     };
-  }, [details, isFullscreen, activeLayer]);
+  }, [points, isFullscreen, activeLayer]);
 
   if (points.length < 2) {
     return (
@@ -204,9 +205,7 @@ export function MiniMap({ details }: { details: BoschActivityDetail[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
 
-  const points = details
-    .filter((d) => d.latitude && d.longitude)
-    .map((d) => ({ lat: d.latitude, lng: d.longitude, speed: d.speed ?? 0 }));
+  const points = useRidePoints(details);
 
   useEffect(() => {
     const canvas = canvasRef.current;
